@@ -1,0 +1,43 @@
+# Tivlune Browser — Bare-Chrome Android ARM64 release build with upstream desktop extension support.
+# Pass via: gn gen out/Default --args="$(grep -v '^[[:space:]]*#' args/android_arm64.gn | sed '/^[[:space:]]*$/d' | tr '\n' ' ')"
+#
+# NOTE: Do NOT set `enable_nacl = false` — Native Client and its GN arg were
+# removed upstream in Chromium 139+.
+
+target_os = "android"
+target_cpu = "arm64"
+
+# Release-oriented, CI-friendly footprint
+is_debug = false
+is_java_debug = false
+is_official_build = false
+is_component_build = false
+is_chrome_branded = false
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+use_lld = true
+
+# Speed up CI builds (learned from kiwibrowser/src.next reference args.gn)
+disable_android_lint = true
+treat_warnings_as_errors = false
+dcheck_always_on = false
+
+# Media codecs (standard Chrome playback parity)
+ffmpeg_branding = "Chrome"
+proprietary_codecs = true
+
+# Upstream Chromium Android desktop extension framework
+# Note: On some milestones (140–159), `enable_desktop_android_extensions = true`
+# may also require `is_desktop_android = true` (which switches some UI defaults
+# to desktop form factor). Test standalone first in Phase 2 CI, then enable if needed.
+enable_desktop_android_extensions = true
+enable_guest_view = true
+enable_platform_apps = false
+# is_desktop_android = true
+
+# Optional lean trims to evaluate after clean baseline succeeds:
+# enable_pdf = false
+# enable_remoting = false
+# rtc_use_h264 = false
+# cc_wrapper = "ccache"

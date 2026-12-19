@@ -1,0 +1,9 @@
+# Ordered patch series applied against upstream Chromium src/
+# Paths are relative to patches/
+# Lines starting with '#' and blank lines are ignored.
+#
+# Phase 2 starts with an empty series to validate a clean baseline M159 APK.
+# Phase 3 will add focused patches here, e.g.:
+#   extensions/0001-mobile-viewport-scaling.patch
+#   extensions/0002-phone-extension-menu-entry.patch
+#   adblock/0001-kiwi-popup-redirect-hardening.patch

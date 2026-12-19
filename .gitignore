@@ -1,0 +1,23 @@
+# Local reference clones (large, do not commit)
+reference/
+chromium/
+depot_tools/
+out/
+
+# Build artifacts & signing keys
+*.apk
+*.aab
+*.map
+*.keystore
+*.jks
+*.pem
+*.p12
+*.env
+.env.*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+*.pyc
