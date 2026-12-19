@@ -28,13 +28,14 @@ ffmpeg_branding = "Chrome"
 proprietary_codecs = true
 
 # Upstream Chromium Android desktop extension framework
-# Note: On some milestones (140–159), `enable_desktop_android_extensions = true`
-# may also require `is_desktop_android = true` (which switches some UI defaults
-# to desktop form factor). Test standalone first in Phase 2 CI, then enable if needed.
+# Setting `is_desktop_android = true` matches Chromium's supported extension SKU
+# (which automatically sets `enable_desktop_android_extensions = true`) and
+# `enable_webui_ntp = true` satisfies //chrome/browser/new_tab_page/BUILD.gn.
+is_desktop_android = true
+enable_webui_ntp = true
 enable_desktop_android_extensions = true
 enable_guest_view = true
 enable_platform_apps = false
-# is_desktop_android = true
 
 # Optional lean trims to evaluate after clean baseline succeeds:
 # enable_pdf = false
